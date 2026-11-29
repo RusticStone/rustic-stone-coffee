@@ -27,6 +27,13 @@ footer {
   border-top: 1px solid #8a5a3c;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
 @media (max-width: 600px) {
   h2 {
     font-size: 18px;
