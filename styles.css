@@ -54,4 +54,7 @@ img {
   header {
     padding: 24px 16px;
   }
+    .hero {
+    height: 220px;
+  }
 }
