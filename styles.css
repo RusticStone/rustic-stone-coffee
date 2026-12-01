@@ -82,6 +82,12 @@ button:hover {
   background-color: #8a5a3c;
 }
 
+#form-message {
+  margin-top: 12px;
+  font-weight: bold;
+  color: #5f3c8a;
+}
+
 @media (max-width: 600px) {
   h2 {
     font-size: 18px;
