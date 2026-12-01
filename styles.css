@@ -88,6 +88,33 @@ button:hover {
   color: #5f3c8a;
 }
 
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  color: #3b2a20;
+}
+
+.card p {
+  margin: 0 0 12px;
+}
+
+.price {
+  font-weight: bold;
+  color: #8a5a3c;
+}
+
 @media (max-width: 600px) {
   h2 {
     font-size: 18px;
