@@ -150,6 +150,23 @@ textarea {
   overflow: hidden;
 }
 
+.add-button {
+  display: block;
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: #3b2a20;
+  color: #f5efe6;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.add-button:hover {
+  background: #8a5a3c;
+}
+
 @media (max-width: 600px) {
   h2 {
     font-size: 18px;
