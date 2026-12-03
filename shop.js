@@ -129,3 +129,52 @@ clearButton.addEventListener("click", function () {
 });
 
 updateCart();
+const ORDER_URL = "https://rustic-stone-form.rusticstone.workers.dev/";
+const orderForm = document.getElementById("order-form");
+const orderMessage = document.getElementById("order-message");
+
+orderForm.addEventListener("submit", async function (event) {
+  event.preventDefault();
+
+  if (cart.length === 0) {
+    orderMessage.textContent = "Корзина пуста. Добавьте товары.";
+    return;
+  }
+
+  const name = document.getElementById("order-name").value.trim();
+  const phone = document.getElementById("order-phone").value.trim();
+  const comment = document.getElementById("order-comment").value.trim();
+  const website = document.getElementById("order-website").value;
+
+  if (name === "" || phone === "") {
+    orderMessage.textContent = "Пожалуйста, заполните имя и телефон.";
+    return;
+  }
+
+  orderMessage.textContent = "Отправляем заказ...";
+
+  try {
+    const response = await fetch(ORDER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: name,
+        phone: phone,
+        comment: comment,
+        website: website,
+        items: cart,
+      }),
+    });
+
+    if (response.ok) {
+      orderMessage.textContent = "Спасибо! Заказ принят, мы свяжемся с вами для подтверждения.";
+      cart = [];
+      updateCart();
+      orderForm.reset();
+    } else {
+      orderMessage.textContent = "Не удалось отправить заказ. Позвоните нам по телефону.";
+    }
+  } catch (error) {
+    orderMessage.textContent = "Нет связи. Попробуйте позже или позвоните нам.";
+  }
+});

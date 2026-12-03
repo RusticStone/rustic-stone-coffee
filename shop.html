@@ -26,6 +26,25 @@
       <div id="cart-items"></div>
       <p class="cart-total">Итого: <span id="cart-total">0</span> руб.</p>
       <button type="button" class="add-button" id="clear-cart">Очистить корзину</button>
+            <h3>Оформить заказ</h3>
+      <form id="order-form">
+        <label for="order-name">Имя</label>
+        <input type="text" id="order-name" name="name" required>
+
+        <label for="order-phone">Телефон</label>
+        <input type="tel" id="order-phone" name="phone" required>
+
+        <label for="order-comment">Адрес и комментарий</label>
+        <textarea id="order-comment" name="comment" rows="3"></textarea>
+
+        <div class="hp" aria-hidden="true">
+          <label for="order-website">Не заполняйте это поле</label>
+          <input type="text" id="order-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button type="submit">Оформить заказ</button>
+      </form>
+      <p id="order-message"></p>
     </section>
   </main>
 
