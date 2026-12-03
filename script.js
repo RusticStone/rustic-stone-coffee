@@ -17,6 +17,7 @@ bookingForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
   const name = document.getElementById("name").value.trim();
+  const website = document.getElementById("website").value;
   const phone = document.getElementById("phone").value.trim();
   const comment = document.getElementById("comment").value.trim();
 
@@ -31,8 +32,7 @@ bookingForm.addEventListener("submit", async function (event) {
     const response = await fetch(WORKER_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: name, phone: phone, comment: comment }),
-    });
+      body: JSON.stringify({ name: name, phone: phone, comment: comment, website: website }),
 
     if (response.ok) {
       formMessage.textContent = "Спасибо! Заявка отправлена, мы скоро свяжемся с вами.";
